@@ -1,0 +1,76 @@
+
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0e0f14;--panel:#17181f;--edge:#2c2e39;--muted:#9a9db1;--accent:#b19bff;--mono:Consolas,'Liberation Mono',monospace;--lh:29px;--left:70px}
+body{margin:0;background:var(--bg);color:#eaebf4;font:14px 'Segoe UI','Microsoft YaHei',sans-serif}
+header,.bar,.foot,.controls,.group,.timeline,.speed,h2,.brand,button,.language,#threads,.thread,#status{display:flex;align-items:center}
+header{height:76px;padding:0 3%;border-bottom:1px solid var(--edge);gap:12px;background:#13141a}
+.brand{font:bold 23px Arial;letter-spacing:-1px;gap:10px}
+.sub{color:var(--muted);border-left:1px solid #41414c;margin-left:5px;padding-left:17px;font-size:13px}
+.space{flex:1}
+button,select,input,textarea{font:inherit;color:inherit}
+button,.language{border:none;background:none;cursor:pointer;border-radius:8px;gap:8px;justify-content:center;padding:9px;color:#c2c4d4;transition:.15s}
+button:hover,.language:hover{background:#292a36;color:white}
+button:disabled{opacity:.38;cursor:default}
+button svg,h2 svg,label svg{width:18px;height:18px;flex:none}
+i{height:24px;width:1px;background:var(--edge);margin:0 7px}
+.primary,#play{background:#b6a1ff;color:#1b1139;font-weight:650}
+.primary{padding:11px 22px}
+.primary:hover,#play:hover{background:#c7b7ff}
+main{margin:auto;padding:24px 3% 26px;max-width:1900px;display:grid;grid-template-columns:minmax(0,1.85fr) minmax(330px,1fr);grid-template-rows:minmax(0,1fr) 78px;gap:18px;height:calc(100dvh - 76px);min-height:610px}
+section,dialog{background:var(--panel);border:1px solid var(--edge);border-radius:14px;overflow:hidden;min-height:0;display:flex;flex-direction:column}
+.editor{background:#14151c}
+.bar{min-height:54px;border-bottom:1px solid var(--edge);padding:0 15px 0 20px;gap:5px;background:#191a22}
+#file{display:flex;gap:9px;align-items:center;font:15px var(--mono)}
+#file em{font:bold 13px var(--mono);color:#89caff}
+.language{position:relative;font-size:13px;background:#21222c;border:1px solid #343541;padding:6px 11px;margin-right:6px}
+select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+#auto{color:var(--muted);font-size:12px}
+#view{flex:1;position:relative;overflow:hidden;isolation:isolate}
+pre{margin:0}
+#paint,#code,#gutter{position:absolute;inset:0;white-space:pre;padding:18px 16px 30px var(--left);font:16px/var(--lh) var(--mono);tab-size:4;letter-spacing:0}
+#paint{width:max-content;pointer-events:none;color:#e2e4f2}
+textarea{border:none;resize:none;outline:none;background:none}
+#code{width:100%;height:100%;color:transparent;caret-color:white;-webkit-text-fill-color:transparent;overflow:auto}
+#code::placeholder{-webkit-text-fill-color:#73788d}
+#code::selection{background:#9471ff55}
+#gutter{width:calc(var(--left) - 15px);padding:18px 8px;height:max-content;text-align:right;font-size:13px;color:#74788f;background:#14151c}
+#gutter div.on{color:var(--accent);font-weight:bold}
+#lights div{position:absolute;left:calc(var(--left) - 12px);right:10px;height:var(--lh);border-radius:5px;border:1px solid color-mix(in srgb,currentColor 32%,transparent);border-left:3px solid;background:color-mix(in srgb,currentColor 13%,transparent);will-change:transform}
+.token.comment{color:#82899e;font-style:italic}.token.keyword,.token.boolean{color:#c695ff}.token.function,.token.class-name,.token.builtin{color:#87c7ff}.token.number{color:#ffb684}.token.operator{color:#f398bb}.token.string,.token.char{color:#9fe1bd}.token.punctuation{color:#bfc3d5}
+.foot{height:39px;gap:18px;padding:0 18px;border-top:1px solid var(--edge);color:var(--muted);font-size:12px}
+#status,.thread{gap:8px}
+#status:before,.thread:before{content:'';height:7px;width:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+aside{display:grid;grid-template-rows:minmax(0,1.32fr) minmax(0,1fr);gap:18px;min-height:0}
+h2{font-size:15px;gap:10px;font-weight:600;margin:0}
+h2 svg,.active svg{color:var(--accent)}
+#count{color:var(--accent);font:12px var(--mono);padding:2px 6px;border-radius:5px;background:#b19bff1a;margin-left:5px}
+#scope{font:13px var(--mono);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:40%}
+#threads{gap:14px;padding:14px 20px;font:13px var(--mono);overflow:auto;flex:none;white-space:nowrap}
+#vars,#output,#input{flex:1;overflow:auto;padding:0 20px 12px;min-height:0}
+table{border-collapse:collapse;width:100%;text-align:left;table-layout:fixed;font:15px var(--mono)}
+th{font:12px 'Microsoft YaHei',sans-serif;color:var(--muted);padding-bottom:10px}
+th:first-child{width:34%}
+td{border-top:1px solid var(--edge);padding:11px 0;color:#9cccff;overflow-wrap:anywhere}
+td+td{color:#efc290}td.changed{color:#88e4bc}
+.tab{height:54px;border-radius:0;font-weight:500;padding:0 4px;margin-right:15px;color:var(--muted);border-bottom:2px solid transparent}
+.active{color:white;border-color:var(--accent)}
+#output,#input{padding:16px 20px;font:14px/1.8 var(--mono);overflow-wrap:anywhere}
+#logs{white-space:pre-wrap}
+#notice{font:13px/1.7 'Microsoft YaHei',sans-serif;margin-top:8px}
+.controls{grid-column:1/-1;flex-direction:row;gap:26px;padding:0 24px}
+.group{gap:10px}
+#play{width:43px;height:43px;border-radius:50%}
+.timeline{flex:1;gap:18px}
+#step{font:14px var(--mono);white-space:nowrap}
+.speed{color:#c5c6d3;gap:10px;font-size:13px}
+#delay{width:75px;background:#22242e;border:1px solid #3a3c4b;border-radius:7px;padding:7px 5px 7px 10px;font:15px var(--mono)}
+dialog:not([open]){display:none}
+dialog{padding:24px;width:min(440px,94vw);color:inherit;line-height:1.8;overflow:auto}
+dialog::backdrop{background:#05050abb;backdrop-filter:blur(5px)}
+dialog form{position:absolute;right:14px;top:10px;font-size:21px}
+dialog h2{margin-bottom:16px;font-size:18px}
+#content button{width:100%;justify-content:flex-start;padding:12px;background:#252632;margin:8px 0}
+#content button:hover{background:#39344e}
+#toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);background:#39354b;padding:12px 18px;border-radius:10px}
+*{scrollbar-width:thin;scrollbar-color:#404251 transparent}
+

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>TraceFlow · 代码可视化</title><link href="style.css" rel="stylesheet"><link href="studio.css" rel="stylesheet"><link href="overview.css" rel="stylesheet"><link href="workbench.css" rel="stylesheet"><link href="glass.css" rel="stylesheet"><link href="themes.css" rel="stylesheet"></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 40 40" width="38" height="38"><path d="M5 7h13l11 13-11 13H5l11-13z" fill="#b7a3ff"/><path d="M23 7h7l10 13-10 13h-7l11-13z" fill="#8266f4"/></svg>TraceFlow</div>
+<div class="space"></div>
+<details id="tools"><summary>工具</summary><div class="pop">
+<button id="examples" data-i="book">示例库</button>
+<button id="files">项目文件 <b id="nf">0</b></button><button id="chooseDir">选择项目文件夹…</button><button id="publishDir" hidden>写回所选文件夹</button><button id="leaveDir" hidden>返回默认项目</button><input type="file" id="dirInput" webkitdirectory multiple hidden>
+<button id="stdin">标准输入</button><button id="copy" data-i="copy">复制代码</button><button id="copyout">复制输出</button>
+<button id="clear" data-i="trash">清空代码</button>
+<hr><div id="fonttools">字号<div class="space"></div><button id="smaller">−</button><span id="fontLabel"></span><button id="larger">＋</button></div>
+<button id="theme">界面配色</button><button id="layout">切换侧栏 <kbd>Alt 1</kbd></button><button id="help" data-i="help">使用帮助</button>
+</div></details>
+<button id="halt" hidden>停止</button><button class="primary" id="run" data-i="play">运行</button></header>
+<main id="desk"><section class="editor">
+<div class="bar"><strong id="file"></strong><div class="space"></div><label class="language"><span id="auto">自动</span><b id="lang"></b>▾<select id="mode" aria-label="编程语言"><option value="">自动识别</option><option value="python">Python</option><option value="java">Java</option><option value="cpp">C++</option></select></label></div>
+<div id="studio"><div id="drawer" inert><div id="railBody"><div id="folderTitle"></div><div id="dirList"></div></div></div>
+<div id="view"><div id="lights"></div><pre id="paint"></pre><div id="gutter"></div><textarea id="code" aria-label="源代码" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" placeholder="在这里粘贴你的代码…"></textarea></div></div>
+<section class="controls"><span id="status"></span><div class="group"><button id="prev" title="上一步" data-i="prev"></button><button id="play" title="播放 / 暂停" data-i="play"></button><button id="next" title="下一步" data-i="next"></button></div>
+<div class="summary"><span id="step"></span><details id="replay"><summary aria-label="回放设置"></summary><div class="pop"><span id="pos"></span><label class="speed">步间隔<input type="number" id="delay" value="0.4" step="0.05" min="0.05" max="60" aria-label="步间隔秒数">秒</label><button id="reset" data-i="reset">回到开头</button></div></details></div>
+</section></section>
+<div id="gripSide" class="grip" role="separator" aria-orientation="vertical" aria-label="调整右栏宽度" title="拖动调节宽度，双击复位"></div><aside id="sidebar">
+<section class="inspect" id="scene"><div class="bar"><h2>变量</h2><span id="count"></span><div class="space"></div><div id="views"><button id="focusView">聚焦</button><button id="allView">全览</button></div></div>
+<div id="threads"></div><div id="vars"></div><div id="stage"></div><div id="context"></div></section>
+<div id="gripOutput" class="grip" role="separator" aria-label="调整控制台高度" title="拖动调节高度，双击复位"></div><section class="console"><div class="bar"><h2 id="consoleTitle">控制台</h2><div class="space"></div><button id="stdout" hidden>返回输出</button></div>
+<div id="output"><pre id="logs"></pre><div id="notice"></div><div id="analysis" hidden></div></div><textarea id="input" placeholder="运行前填写 input()、Scanner 或 cin 需要读取的内容，每行一项。" hidden></textarea></section>
+</aside></main>
+<article id="paper" inert><div id="dragbar"><strong id="docTitle"></strong><span id="op"></span><button id="expandFile" aria-label="展开内容">⤢</button></div><div id="diff" tabindex="0" role="button" aria-label="查看文件详情"></div></article><dialog id="dialog"><form method="dialog"><button aria-label="关闭">×</button></form><div id="content"></div></dialog>
+<div id="toast" hidden></div>
+<dialog id="project"><div class="bar"><h2>项目文件</h2><div class="space"></div><button id="create">＋ 新建</button><button id="upload">导入</button><button id="closeFiles" aria-label="关闭">×</button></div>
+<input id="uploadInput" type="file" multiple hidden><div id="history"></div><div class="panes"><nav id="tree"></nav><div id="detail"><input id="pathname" placeholder="如 data/config.json" aria-label="相对文件路径"><textarea id="bodytext" spellcheck="false" placeholder="输入文件内容，或使用上方导入"></textarea><div class="actions"><button id="inspectFile">展开</button><button id="format">格式化 JSON</button><button id="download">下载</button><button id="remove">删除</button><div class="space"></div><button class="primary" id="save">保存</button></div></div></div><small id="hint"></small></dialog>
+<script src="prism.js"></script><script src="python.js"></script><script src="java.js"></script><script src="c.js"></script><script src="cpp.js"></script><script src="examples.js"></script><script src="preview.js"></script><script src="studio.js"></script><script src="files.js"></script><script src="app.js"></script><script src="overview.js"></script><script src="motion.js"></script><script src="continuity.js"></script><script src="live.js"></script><script src="inspect.js"></script><script src="desktop.js"></script><script src="handoff.js"></script></body></html>
+
+
+

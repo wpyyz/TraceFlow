@@ -1,0 +1,43 @@
+{
+  "name": "traceflow-debug",
+  "publisher": "traceflow-local",
+  "displayName": "TraceFlow · 代码可视化",
+  "description": "逐行观察 Python、Java 和 C++ 的变量、调用与文件变化",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "traceflow.open",
+        "title": "TraceFlow: 发送到浏览器",
+        "icon": "$(browser)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "traceflow.open",
+          "when": "editorLangId == python || editorLangId == java || editorLangId == cpp",
+          "group": "navigation@10"
+        }
+      ]
+    }
+  },
+  "extensionKind": [
+    "ui"
+  ]
+}

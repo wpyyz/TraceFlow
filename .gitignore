@@ -1,0 +1,15 @@
+.cache/
+node_modules/
+.run-*/
+*.class
+
+__pycache__/
+*.png
+*.zip
+*.exe
+*.vsix
+test_dir/
+.env*
+*.gif
+!TraceFlow-live-all.gif
+!TraceFlow-live-focus.gif

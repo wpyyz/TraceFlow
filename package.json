@@ -1,0 +1,14 @@
+{
+  "dependencies": {
+    "prismjs": "^1.30.0"
+  },
+  "optionalDependencies": {
+    "mingw64-win": "^0.0.1"
+  },
+  "name": "traceflow",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js"
+  }
+}
